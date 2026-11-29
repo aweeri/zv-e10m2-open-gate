@@ -44,11 +44,16 @@ A real 3840 x 2560 file, tagged 3:2, 23.98p, with correct geometry. Inside it th
 window sits in the middle with 200 black rows above and below. The frame changed, the picture
 did not.
 
+<img width="500" alt="vlcsnap-2026-11-29-16h06m45s977" src="https://github.com/user-attachments/assets/25b19150-4650-4723-afa3-eb9ace8dee94" />
+
 
 Move the window origin and you get the other half of the effect: the picture really does move,
 you see more of the sensor than stock, and the bottom of the frame fills with white because the
 read-out and the matrix disagree about where the picture ends. Video mode also restarted on
 record until the movie buffer was grown to match.
+
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/8039e57d-0efe-4c08-9f21-7d76b6094696" />
+
 
 So the pipeline will move the window when I push the origin, but it will not accept a taller
 one, and everything above the origin is computed by something I could not reach. That is the
