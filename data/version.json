@@ -1,0 +1,18 @@
+{
+  "firmware_size": 1091548640,
+  "firmware_sha256": "32002491f873f6e4e2c607b1254195b079b3eefa59b5f61b0639e205bba64faf",
+  "cpapp_offsets": {
+    "mode_ids": "0xc53b48",
+    "crop": "0xc53bc4",
+    "stream0": "0xd4cb8e",
+    "stream1": "0xd4d028",
+    "lc": "0xd4d4c2",
+    "readout": "0xd4d674",
+    "geometry": "0xc0035c",
+    "picture_records": "0xbc25a0",
+    "picture_records_copy": "0xbc3158",
+    "aspect_table": "0xbffcd0"
+  },
+  "cpapp_live_base": "0x41A000000",
+  "avcam_live_base": "0x401000000"
+}
