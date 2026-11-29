@@ -15,6 +15,10 @@ import os
 import struct
 import sys
 
+import signal
+
+signal.signal(signal.SIGPIPE, signal.SIG_DFL)   # quiet when piped into head
+
 LO, HI = 0xBB0000, 0xBD5000
 GAP = 0x600          # sub-records sit within a few tens of bytes; sets are page-ish apart
 

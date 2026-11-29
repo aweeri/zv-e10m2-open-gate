@@ -29,10 +29,10 @@ Work, in order:
    hold one set out, and check whether the fit reproduces it exactly. Do that first. If the
    held-out set does not come back byte for byte, the model is wrong, and a boot would have told
    you nothing that this did not.
-2. Assemble a candidate set for `5952 x 3968` using the relations the existing sets use: head
-   `(W+8, H+8, 0, 0)` and `(W+8, H+8, bx, by)`, then sub-records as `(W, H, bx, by)` and
-   `(W-bx, H-8, 0, 0)`. Decide the height convention first: `H` equals the sensor window on the
-   movie sets and is 32 rows more on the full gate.
+2. Assemble a candidate set for `5952 x 3968` from the 3348 one, moving only the 36 fields that
+   are the height and leaving the 27 the camera computes. `11-set-diff.md` has the split and
+   `tools/set_model.py emit --height 3968` prints the candidate. Do not move all thirteen
+   `3348` values: that is what experiment 9 did, and nine of those are computed.
 3. Move the origin with the height, not separately. A 5952-wide 3968-row window does not fit
    below row 406; the arithmetic is in `10-record-families.md`. Origin 80 with height 3968 is the
    pair that makes a real 3:2 window, and either alone cannot produce one.

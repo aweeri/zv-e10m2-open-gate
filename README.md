@@ -73,6 +73,7 @@ docs/
   08-next-steps.md              the two paths I did not finish
   09-partial-results.md         what the misaligned states actually look like
   10-record-families.md         the fourteen record sets, and what fits on the sensor
+  11-set-diff.md                which of a set's 251 fields move with height, and by how much
 tools/                          the scripts that produced the numbers above
 data/                           mode table, record sets and firmware identifiers, as CSV/JSON
 ```
