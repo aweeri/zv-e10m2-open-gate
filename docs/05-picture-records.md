@@ -4,9 +4,14 @@ Drive modes are not read straight off the sensor tables. At start-up the camera 
 per-mode record from them, and it is that record which programs the sensor. On this body there
 is a 13-entry structure in the image that looks exactly like the source of those records.
 
+> **Correction, see `10-record-families.md`.** The 13 entries are the sub-records of one record
+> set, and the same structure repeats once per sensor window: fourteen sets, spanning 682 to
+> 4160 rows, including one for the binned 3:2 window. `0xBC3158` is not a copy of `0xBC25A0`,
+> it is a cropped variant of the same window.
+
 ## Shape
 
-Two copies, 3000 bytes apart:
+Two runs, 3000 bytes apart. They are not identical, see the correction above:
 
 | | |
 |---|---|
@@ -27,8 +32,8 @@ like (crop height, window height, padded height). The per-entry crop values diff
 
 | change | result |
 |---|---|
-| every `3348` to `3968` (26 sites over both copies) | **video mode reboots forever** the moment it is selected |
-| the single `3382` field in both copies | boots, records, picture unchanged (still 2160 rows) |
+| every `3348` to `3968` (26 sites over both runs) | **video mode reboots forever** the moment it is selected |
+| the single `3382` field in both runs | boots, records, picture unchanged (still 2160 rows) |
 
 The crash is the useful half of that. It proves the camera reads this table: a table nobody
 reads cannot reboot a body. What it does not do is tell you the correct values, and a bare

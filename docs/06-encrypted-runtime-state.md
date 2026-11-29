@@ -31,7 +31,7 @@ helper must write to the same path the runner reads back, or you get
 | one contiguous video-only block | **31.7 MB at `0x0429B00000`** |
 
 Then I profiled the mode-dependent pages for the geometry values I cared about: 3348, 3382,
-5952, 3840, 2160. Fmy 4K geometry values turned up, clustered in about 300 KB.
+5952, 3840, 2160. Four 4K geometry values turned up, clustered in about 300 KB.
 
 **The bytes around every one of them were high entropy.** Random-looking data with no
 structure, no neighbouring fields, nothing that could be edited as a record.
@@ -50,7 +50,22 @@ The camera keeps the video pipeline's state **encrypted or compressed in memory*
   this body. The published kits never do it either: they *compute* records from a model.
 
 This is the single most useful thing in this repository. If you are debugging a Gen5 Sony body
-and ymy field edits are inert for no reason, this is probably why.
+and your field edits are inert for no reason, this is probably why.
+
+## What this does not prove
+
+The diff compares photo mode with video mode, and between those two states the camera has also
+filled different frame buffers. Any page holding picture data differs by definition, so a
+contiguous 31.7 MB block of high-entropy data is at least as likely to be a buffer pool as an
+encrypted table: `6016 x 3356 x 1.5` bytes is 30.3 MB, which is close to the block measured.
+
+The control that separates the two is cheap and has not been run. Snapshot video mode, wait,
+snapshot video mode again in the same session, and diff those two. What churns is a buffer. What
+is stable across both video snapshots and differs from photo mode is state that was built once.
+
+Until that runs, treat "encrypted" as the best available explanation, not as a measurement. It
+does not change the plan, because the control is upstream of memory and the records are computed
+either way, but it does mean "nothing can be read back" is not yet a closed door.
 
 ## A second consequence, less obvious
 

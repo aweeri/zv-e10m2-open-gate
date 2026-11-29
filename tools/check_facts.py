@@ -56,6 +56,19 @@ def main():
     rec = Z[RECORDS:RECORDS + 0x400]
     check('3348 occurrences in the record table', rec.count(struct.pack('<H', 3348)), 13)
 
+    # the record sets: one per sensor window, see docs/10-record-families.md
+    FAMILIES = {0xBBDF88: (3008, 3140, 12, 4), 0xBC0E68: (2880, 3156, 12, 4),
+                0xBC25D8: (3008, 3348, 12, 4), 0xBC8F50: (2064, 1374, 4, 4),
+                0xBCA6C0: (3136, 4160, 26, 20)}
+    for off, want in sorted(FAMILIES.items()):
+        w, h, z1, z2, w2, h2, bx, by = struct.unpack_from('<8H', Z, off)
+        head_ok = (w, h, z1, z2) == (w2, h2, 0, 0)
+        check('record set at %#08x' % off, (w - 8, h - 8, bx, by), want)
+        check('  ...head shape %#08x' % off, head_ok, True)
+
+    check('0xBC25A0 and 0xBC3158 are two runs, not a copy',
+          Z[0xBC25A0:0xBC35A0] == Z[0xBC3158:0xBC4158], False)
+
     # the aspect table is 16-byte entries of (id, 0, numerator, denominator, ...)
     asp = [struct.unpack_from('<HH', Z, ASPECT + 16 * i + 4) for i in range(0x1b0 // 16)]
     check('no 3:2 entry in the aspect table', (3, 2) in asp, False)

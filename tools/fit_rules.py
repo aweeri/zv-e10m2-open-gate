@@ -15,9 +15,12 @@ A record is then assembled by the caller with the kit's relations:
   frame = (5976, H)
   crop  = (12, 4, 5952, H - 8)
 
-Run with ZV_CPAPP set to fit the two copies of this body's 13-entry table against
-each other. That fit is meaningless, because both copies describe the same height,
-which is the whole problem this body presents.
+Run with ZV_CPAPP set to fit the runs at 0xBC25A0 and 0xBC3158 against each other.
+On this body that fit is meaningless twice over: those two runs are a full-frame set
+and a cropped set of the same window height rather than two heights, and the records
+inside a set are 0x18 to 0x24 bytes, not the 0x170 this file assumes. The useful fit
+is across the fourteen record sets with one held out - see docs/10-record-families.md
+and tools/families.py.
 """
 import os
 import struct
@@ -80,8 +83,9 @@ def main():
     for off, (kind, k) in sorted(rules.items())[:12]:
         print('  +%03x  %s * %d   (%d -> %d)' % (off, kind, k, u16(a, off), u16(b, off)))
     print()
-    print('Reminder: both copies describe the same window height, so this fit is a')
-    print('demonstration of the machinery, not a usable model for this body.')
+    print('Reminder: this run is a demonstration of the machinery only. It compares a')
+    print('full-frame set with a cropped set at the same height, at a stride this body')
+    print('does not use. Fit across the record sets in docs/10-record-families.md instead.')
 
 
 if __name__ == '__main__':

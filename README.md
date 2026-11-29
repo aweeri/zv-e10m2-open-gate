@@ -16,7 +16,7 @@ It covers:
 - a complete list of every experiment and what it measured, negative results included
 
 Camera used: a retail ILCE-ZVE10M2 on firmware 1.02, my own body, bought with my own money. Nothing here is derived from leaked material. No Sony firmware is redistributed in this
-repository, only offsets, structures and values read out of a copy you have to supply ymineelf.
+repository, only offsets, structures and values read out of a copy you have to supply yourself.
 
 Read `docs/07-negative-results.md` first if you only have five minutes. That file is the value.
 
@@ -72,13 +72,17 @@ docs/
   07-negative-results.md        every experiment, in order, with the measurement
   08-next-steps.md              the two paths I did not finish
   09-partial-results.md         what the misaligned states actually look like
+  10-record-families.md         the fourteen record sets, and what fits on the sensor
 tools/                          the scripts that produced the numbers above
-data/                           mode table and firmware identifiers, as CSV/JSON
+data/                           mode table, record sets and firmware identifiers, as CSV/JSON
 ```
+
+`docs/10-record-families.md` corrects part of `docs/05-picture-records.md` and the height
+arithmetic in `docs/08-next-steps.md`. Where the two disagree, 10 is the newer measurement.
 
 ## Running the tools
 
-Everything expects a copy of the firmware you unpacked ymineelf, pointed at by
+Everything expects a copy of the firmware you unpacked yourself, pointed at by
 `ZV_CPAPP` (coprocessor image) and optionally `ZV_AVCAM`:
 
 ```

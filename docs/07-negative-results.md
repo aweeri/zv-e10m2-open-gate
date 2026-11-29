@@ -3,6 +3,11 @@
 This is the most useful file here. Every row is a real experiment on a real camera, with what I
 expected and what I measured. If you are about to try one of these, you can skip it.
 
+Two notes added after writing it. Rows 4 to 7 all asked for a window height at an origin that had
+no room below it, which is why some of them could not have worked whatever the field did: the
+arithmetic is in `10-record-families.md`. And row 9 edited two different record runs as if they
+were copies of each other; they are not.
+
 Measurement conventions: a *stock* 4K clip on this body has 2160 rows of picture. A "3:2
 container" clip is 3840 x 2560 with 2160 rows of picture and 200 black rows above and below.
 "Flat band" means I scanned a decoded frame and counted dark rows.

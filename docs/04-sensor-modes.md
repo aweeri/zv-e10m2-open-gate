@@ -87,8 +87,10 @@ Six of the 31 are 3:2, and they are not leftovers:
 1374 the table carries. So these are the same field of view at half and one third resolution,
 which is exactly the shape a "binned open gate" would need.
 
-That was the most encouraging discovery of the whole project, and it turned out not to help:
-see `07-negative-results.md`, experiment 16.
+That was the most encouraging discovery of the whole project. Copying these modes' table rows
+into a movie mode did not help (see `07-negative-results.md`, experiment 16), but the body also
+carries a finished record set for the binned 3:2 window at `0xBC8F50` and for the full gate at
+`0xBCA6C0`. See `10-record-families.md`.
 
 ## The aspect table is not the aspect control
 

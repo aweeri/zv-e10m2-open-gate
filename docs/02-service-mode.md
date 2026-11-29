@@ -47,7 +47,7 @@ python -m ziglang cc -target aarch64-linux-gnu -std=gnu11 -O2 -fPIC -shared \
 Two traps:
 
 * **The 5 second USB timeout.** `SET_FILE2` does not answer until the constructor returns, and
-  the default timeout kills the run at 5 s. Raise it, or ymy long scan dies halfway and looks
+  the default timeout kills the run at 5 s. Raise it, or a long scan dies halfway and looks
   like a crash.
 * **The result file lives on the camera's RAM disk.** If the helper takes the service process
   down, the body reboots and the result file is gone. A missing result means "the camera

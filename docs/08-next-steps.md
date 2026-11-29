@@ -13,7 +13,8 @@
 * The mode tables (`crop`, `stream-0`, `stream-1`, `LC`, read-out, geometry) are **not** what
   programs the sensor on this body. Changing them, even coherently and even pointing entire
   modes at the body's own binned 3:2 modes, changes nothing.
-* The 13-entry table at `0xbc25a0` **is** read: messing with it crashes video mode.
+* The table at `0xbc25a0` **is** read: messing with it crashes video mode. It is one record set
+  out of fourteen in the image, and the correction is in `10-record-families.md`.
 
 ## Path A: do the model port properly
 
@@ -22,20 +23,27 @@ approach consistent with everything above, because it never needs to read the re
 
 Work, in order:
 
-1. Take `tools/fit_rules.py` and run the fit against this body's stock record variants. You need
-   at least two variants with **different heights** for the fit to mean anything. This body's
-   13-entry table has one height (3348), so the fit has to come from elsewhere: the `0x820` mode
-   reads 3156 rows and `0x830` is the 50p one, so their records are the natural second and third
-   variants if you can locate them.
-2. Assemble a candidate record with the kit's relations: frame `(5976, H)`, crop
-   `(12, 4, 5952, H-8)`, plus the first-stage row count.
-3. Test exactly one drive mode, with the encoder patch active so the window is visible, and
+1. The body already carries ten record sets with different heights - see
+   `10-record-families.md`, and `tools/families.py` lists them. So the fit does not need a second
+   body and does not need the camera: fit each u16 field as a function of the set's geometry,
+   hold one set out, and check whether the fit reproduces it exactly. Do that first. If the
+   held-out set does not come back byte for byte, the model is wrong, and a boot would have told
+   you nothing that this did not.
+2. Assemble a candidate set for `5952 x 3968` using the relations the existing sets use: head
+   `(W+8, H+8, 0, 0)` and `(W+8, H+8, bx, by)`, then sub-records as `(W, H, bx, by)` and
+   `(W-bx, H-8, 0, 0)`. Decide the height convention first: `H` equals the sensor window on the
+   movie sets and is 32 rows more on the full gate.
+3. Move the origin with the height, not separately. A 5952-wide 3968-row window does not fit
+   below row 406; the arithmetic is in `10-record-families.md`. Origin 80 with height 3968 is the
+   pair that makes a real 3:2 window, and either alone cannot produce one.
+4. Test exactly one drive mode, with the encoder patch active so the window is visible, and
    measure with the flat-band scan.
-4. If it survives, move the other modes one at a time. If it crashes, the values are wrong, not
+5. If it survives, move the other modes one at a time. If it crashes, the values are wrong, not
    the coverage.
 
-Honest estimate: days to weeks, several camera boots, and a real chance the answer is "this body
-cannot do it with these tables at all".
+Honest estimate: step 1 costs an evening and no camera time, and it either produces a model you
+can trust or a clean negative. Steps 2 to 5 are days to weeks and several boots after that, with
+a real chance the answer is "this body cannot do it with these tables at all".
 
 ## Path B: route a movie format at a binned 3:2 sensor mode, properly
 
@@ -46,7 +54,9 @@ changing which record a drive mode selects, in code, not by editing geometry row
 Work: find the code that maps a movie format to a sensor mode. My structural matcher
 (`tools/match_func.py`) found the ZV counterpart of the A6700 record selector at file `0x72F3B8`
 with a 0.958 score, but the disassembly there did not look like a selector, so treat that as a
-lead, not an answer. The per-mode logging functions cluster around `0xA182xx` to `0xA191xx` if you
+lead, not an answer. Two limits of that matcher are worth knowing before trusting a score: it
+only disassembles Thumb, so ARM-mode functions in a mixed image never appear as candidates, and
+it collapses every register to `r`, which makes unrelated functions score high. The per-mode logging functions cluster around `0xA182xx` to `0xA191xx` if you
 want a place to start reading.
 
 The prize is a true 3:2 frame at 2064 x 1374 or 3096 x 2064, full field of view, upscaled by the
@@ -54,7 +64,7 @@ camera. Not 4K. For a lot of uses that is still the shot you cannot get today.
 
 ## Path C: accept the current state
 
-Keep the container patch if 3:2 containers matter to ymy workflow (they do not add picture, so
+Keep the container patch if 3:2 containers matter to your workflow (they do not add picture, so
 mostly they do not), and leave the sensor alone. This is a legitimate outcome: I learned the
 answer is not in the obvious places, and that is worth having written down.
 

@@ -52,7 +52,7 @@ LD_LIBRARY_PATH=x/usr/lib/x86_64-linux-gnu x/usr/sbin/debugfs -R "rdump / ./out"
 **Read the block size before any offset maths.** `debugfs -R "stats" nflasha15` says 1024, not
 4096. A 4 KB assumption maps every file to the wrong block and produces confident nonsense.
 
-## The fmy files that matter
+## The four files that matter
 
 | file | size | what it is |
 |---|---|---|
